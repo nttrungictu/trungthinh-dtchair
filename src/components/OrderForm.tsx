@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { submitOrder } from "@/app/actions";
+import { trackConversion } from "@/lib/gtag";
 import { normalizePhone, orderSchema, type OrderData, type OrderInput } from "@/lib/order-schema";
 import { HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, formatVnd, orderTotal } from "@/lib/pricing";
 
@@ -40,6 +41,7 @@ export function OrderForm({ connected }: { connected: boolean }) {
     startSending(async () => {
       const res = await submitOrder({ ...pending, phone: normalizePhone(pending.phone) });
       if (res.ok) {
+        trackConversion("lead", { transaction_id: res.orderId });
         reviewRef.current?.close();
         reset();
         setPending(null);

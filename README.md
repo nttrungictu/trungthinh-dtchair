@@ -28,11 +28,14 @@ npm run verify     # typecheck + lint + unit + build
   Để trống: nút "Gửi đơn hàng" ẩn, khách được hướng dẫn gọi hotline (hành vi y như bản gốc). Đổi giá trị cần build lại.
 - `NEXT_PUBLIC_SITE_LIVE=true` — cho phép index. Mặc định `noindex` + `robots.txt: Disallow: /`.
 
+- `NEXT_PUBLIC_GOOGLE_ADS_ID` (`AW-…`), `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`, `NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL` — Google tag và hai chuyển đổi:
+  đơn gửi thành công (kèm mã đơn làm `transaction_id`) và bấm gọi hotline (mọi liên kết `tel:`). Để trống = tắt hoàn toàn. Đổi giá trị cần build lại.
+
 ## Ảnh
 
 Ảnh không nằm trong repo: chép `dist/assets/photo-*.webp` từ Drive vào `public/assets/`.
 
 ## Nguyên tắc giữ từ stack
 
-Không analytics, không font/bản đồ bên thứ ba lúc chạy (font hệ thống Arial/Georgia như bản gốc), không thư viện cuộn.
+Không analytics bên thứ ba, trừ Google tag cho Google Ads (chỉ nạp khi đặt `NEXT_PUBLIC_GOOGLE_ADS_ID`, không gửi dữ liệu cá nhân); không font/bản đồ bên thứ ba lúc chạy (font hệ thống Arial/Georgia như bản gốc), không thư viện cuộn.
 Nội dung đánh giá/số liệu tồn kho là nội dung trang gốc, chưa phải số liệu thật — cần xác nhận trước khi chạy quảng cáo.
