@@ -1,4 +1,5 @@
 # Ảnh sản phẩm
 
-Chép 11 file `photo-00.webp` … `photo-10.webp` từ thư mục Drive `dist/assets/` vào đây
-(trang dùng `photo-01`, `photo-02`…`photo-10`). Chưa có ảnh thì layout vẫn dựng, chỉ hiện khung trống.
+Đã có: `photo-00.avif` … `photo-04.avif` (đã nén AVIF).
+Còn thiếu: `photo-05` … `photo-10` — chép vào đây dạng `.webp`, hoặc `.avif` rồi thêm số ảnh vào
+`AVIF_PHOTOS` trong `src/content/site.vi.ts`.

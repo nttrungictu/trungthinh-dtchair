@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { GALLERY } from "@/content/site.vi";
+import { GALLERY, photo } from "@/content/site.vi";
 
 export function Gallery() {
   const [active, setActive] = useState(0);
@@ -10,7 +10,7 @@ export function Gallery() {
   const n = GALLERY.length;
   const select = (i: number) => setActive((i + n) % n);
   const cur = GALLERY[active];
-  const src = `/assets/photo-${cur.id}.webp`;
+  const src = photo(cur.id);
   const counter = `${active + 1} / ${n}`;
 
   return (
@@ -25,7 +25,7 @@ export function Gallery() {
       <div className="gallery-thumbs" role="group" aria-label="Chọn ảnh sản phẩm">
         {GALLERY.map((g, i) => (
           <button key={g.id} aria-label={`Ảnh ${i + 1}: ${g.label}`} aria-pressed={i === active} onClick={() => select(i)}>
-            <Image src={`/assets/photo-${g.id}.webp`} alt="" width={80} height={80} />
+            <Image src={photo(g.id)} alt="" width={80} height={80} />
           </button>
         ))}
       </div>

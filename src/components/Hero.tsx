@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { photo } from "@/content/site.vi";
 import { Brand } from "./Brand";
 import { HOTLINE, HOTLINE_DISPLAY } from "@/lib/pricing";
 
@@ -34,7 +35,7 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-visual">
-          <Image src="/assets/photo-01.webp" alt="Ghế thư giãn DT Chair mặt trúc màu nâu đặt cạnh cửa sổ đầy nắng" width={1024} height={1280} priority />
+          <Image src={photo("01")} alt="Ghế thư giãn DT Chair mặt trúc màu nâu đặt cạnh cửa sổ đầy nắng" width={1122} height={1402} priority />
           <div className="image-label">
             <svg className="recline-diagram" viewBox="0 0 100 60" aria-hidden="true">
               <path d="M28 10v32h48M10 26l28 16h38M38 42l-8 12M68 42l10 12" />

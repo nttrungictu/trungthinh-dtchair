@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { photo } from "@/content/site.vi";
 import { OrderForm } from "./OrderForm";
 import { HOTLINE, HOTLINE_DISPLAY, PRICE, formatVnd } from "@/lib/pricing";
 
@@ -11,7 +12,7 @@ export function OrderSection() {
           <h2 id="order-title">Thông tin <br /><em>đặt hàng.</em></h2>
           <p>Điền thông tin nhận hàng để cửa hàng liên hệ xác nhận đơn của bạn.</p>
           <div className="order-product">
-            <Image src="/assets/photo-04.webp" width={150} height={180} alt="Thư giãn đọc sách trên ghế DT Chair" />
+            <Image src={photo("04")} width={150} height={180} alt="Thư giãn đọc sách trên ghế DT Chair" />
             <div>
               <strong>Ghế thư giãn DT Chair</strong>
               <span>Lót chiếu trúc, có đỡ chân</span>

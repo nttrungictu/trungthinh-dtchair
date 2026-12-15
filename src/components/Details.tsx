@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FEATURES, GIFTS, SPECS } from "@/content/site.vi";
+import { FEATURES, photo, GIFTS, SPECS } from "@/content/site.vi";
 
 export function Details() {
   return (
@@ -9,7 +9,7 @@ export function Details() {
         <h2 id="details-title">Thoải mái khi dùng.<br /><em>Gọn gàng khi cất.</em></h2>
       </div>
       <div className="detail-feature reveal">
-        <div className="feature-image"><Image src="/assets/photo-07.webp" alt="Thiết kế ghế trúc DT Chair với đỡ chân và gối tựa đầu" width={750} height={800} /></div>
+        <div className="feature-image"><Image src={photo("07")} alt="Thiết kế ghế trúc DT Chair với đỡ chân và gối tựa đầu" width={750} height={800} /></div>
         <div className="feature-copy">
           <p className="eyebrow">DÀNH CHO KHOẢNG NGHỈ MỖI NGÀY</p>
           <h3>Ngả lưng.<br />Duỗi chân. Thư giãn.</h3>
@@ -23,13 +23,13 @@ export function Details() {
           <h3>4 món quà.<br /><em>Trọn vẹn phút nghỉ ngơi.</em></h3>
           <ul className="gift-list">{GIFTS.map(([t, s]) => <li key={t}><strong>{t}</strong><span>{s}</span></li>)}</ul>
         </div>
-        <Image src="/assets/photo-10.webp" alt="Bộ quà tặng gồm gối tựa đầu, kệ để đồ, bịt mắt và nút bịt tai" width={448} height={600} />
+        <Image src={photo("10")} alt="Bộ quà tặng gồm gối tựa đầu, kệ để đồ, bịt mắt và nút bịt tai" width={448} height={600} />
       </div>
       <div className="spec-block reveal">
         <div>
           <p className="eyebrow">THÔNG SỐ KỸ THUẬT</p>
           <h3>Ghế thư giãn<br />DT Chair</h3>
-          <Image src="/assets/photo-09.webp" alt="Ghế DT Chair được gấp gọn để cất giữ" width={750} height={800} />
+          <Image src={photo("09")} alt="Ghế DT Chair được gấp gọn để cất giữ" width={750} height={800} />
         </div>
         <dl className="spec-table">
           {SPECS.map(([k, v]) => (
