@@ -1,0 +1,26 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+const live = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
+
+export const metadata: Metadata = {
+  title: "DT Chair — Ghế xếp thư giãn cao cấp",
+  description:
+    "Ghế xếp thư giãn DT Chair lót chiếu trúc, ngả 90–170°, gấp gọn. Giá 1.290.000đ, tặng 4 phụ kiện, miễn phí giao hàng và bảo hành 12 tháng.",
+  robots: live ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: {
+    title: "DT Chair — Quà tặng yêu thương cho gia đình",
+    description: "Ghế xếp thư giãn lót chiếu trúc. Ngả lưng, duỗi chân, thảnh thơi sau ngày dài.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = { themeColor: "#183e36" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi">
+      <body>{children}</body>
+    </html>
+  );
+}

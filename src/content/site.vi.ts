@@ -1,0 +1,42 @@
+export const GALLERY = [
+  { id: "02", label: "Ghế bên cửa sổ", alt: "Ghế DT Chair ngồi thư giãn bên cửa sổ" },
+  { id: "03", label: "Tổng quan và phụ kiện", alt: "Tổng quan và phụ kiện" },
+  { id: "04", label: "Ngồi đọc sách", alt: "Ngồi đọc sách" },
+  { id: "05", label: "Cơ chế ngả lưng", alt: "Cơ chế ngả lưng" },
+  { id: "06", label: "Kết cấu khung ghế", alt: "Kết cấu khung ghế" },
+  { id: "07", label: "Góc nhìn chính diện", alt: "Góc nhìn chính diện" },
+  { id: "08", label: "Mặt ghế trúc", alt: "Mặt ghế trúc" },
+  { id: "09", label: "Ghế khi gấp gọn", alt: "Ghế khi gấp gọn" },
+] as const;
+
+export const GIFTS = [
+  ["Gối tựa đầu", "Êm ái khi tựa lưng"],
+  ["Miếng che mắt", "Giảm ánh sáng khi ngủ"],
+  ["Kệ để cốc và điện thoại", "Tiện tay trong tầm với"],
+  ["Đôi nút bịt tai", "Giảm tiếng ồn"],
+] as const;
+
+export const SPECS: [string, string[]][] = [
+  ["Khung", ["Thép carbon ống dày,", "sơn tĩnh điện màu đen"]],
+  ["Mặt ghế", ["Hạt trúc + vải lưới nâu"]],
+  ["Góc ngả", ["90–170 độ"]],
+  ["Tải trọng", ["200 kg"]],
+  ["Kích thước khi mở", ["67 × 80 × 110 cm"]],
+  ["Kích thước khi gấp", ["67 × 14 × 93 cm"]],
+  ["Trọng lượng ghế", ["9 kg"]],
+];
+
+export const FEATURES = [
+  "Mặt ghế tre màu nâu – nhã nhặn, dễ hợp nội thất",
+  "Có đỡ chân – thoải mái duỗi chân thư giãn",
+  "Xếp gọn nhanh chóng – không dùng thì cất đi cho rộng nhà",
+  "Lý tưởng để ngủ trưa, đọc sách, xem phim",
+  "Bảo hành 12 tháng",
+];
+
+export const REVIEWS = [
+  { initial: "T", name: "T**c M**", text: "Mẫu mã đẹp, đã mua đến lần thứ 3. Đặc biệt mua vào lúc giờ vàng giảm giá thì lại quá hời." },
+  { initial: "V", name: "V** H** N****", text: "Giá quá rẻ so với chất lượng, lần sau sẽ tiếp tục ủng hộ shop!" },
+  { initial: "H", name: "H*** Ng****", text: "Mua được lúc sale quá là ok luôn." },
+  { initial: "B", name: "B** K****", text: "Giao hàng nhanh, gói hàng cẩn thận, mua sale rẻ, ok shop." },
+];
