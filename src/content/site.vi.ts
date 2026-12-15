@@ -1,7 +1,4 @@
-/** Ảnh đã nén sang AVIF (00–04); các ảnh còn lại vẫn là WebP cho tới khi được thay. */
-const AVIF_PHOTOS = new Set(["00", "01", "02", "03", "04"]);
-export const photo = (id: string): string =>
-  `/assets/photo-${id}.${AVIF_PHOTOS.has(id) ? "avif" : "webp"}`;
+export const photo = (id: string): string => `/assets/photo-${id}.avif`;
 
 export const GALLERY = [
   { id: "02", label: "Ghế bên cửa sổ", alt: "Ghế DT Chair ngồi thư giãn bên cửa sổ" },

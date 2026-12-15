@@ -22,7 +22,7 @@ export function Gallery() {
         <span className="gallery-counter">{counter}</span>
         <span className="gallery-caption">Chạm vào ảnh để xem chi tiết</span>
       </div>
-      <div className="gallery-thumbs" role="group" aria-label="Chọn ảnh sản phẩm">
+      <div className="gallery-thumbs" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} role="group" aria-label="Chọn ảnh sản phẩm">
         {GALLERY.map((g, i) => (
           <button key={g.id} aria-label={`Ảnh ${i + 1}: ${g.label}`} aria-pressed={i === active} onClick={() => select(i)}>
             <Image src={photo(g.id)} alt="" width={80} height={80} />
