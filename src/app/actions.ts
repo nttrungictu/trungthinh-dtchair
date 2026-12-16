@@ -1,5 +1,6 @@
 "use server";
 
+import { ATTRIBUTION_KEYS } from "@/lib/attribution";
 import { APPS_SCRIPT_URL, HONEYPOT_ORDER_ID, normalizePhone, orderSchema } from "@/lib/order-schema";
 
 export type OrderResult =
@@ -41,6 +42,7 @@ export async function submitOrder(input: unknown): Promise<OrderResult> {
         website: "",
         source: "DT Chair landing page",
         consent: "true",
+        ...Object.fromEntries(ATTRIBUTION_KEYS.map((k) => [k, order.attribution[k] ?? ""])),
         requestId: crypto.randomUUID(),
       }),
       redirect: "follow",

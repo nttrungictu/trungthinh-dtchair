@@ -33,6 +33,14 @@ npm run verify     # typecheck + lint + unit + build
   Tag chuyển đổi Google Ads cấu hình trong GTM (trigger Custom Event theo hai tên này). Không còn gtag/AW- gắn trực tiếp.
   Đổi giá trị cần build lại.
 
+## Nguồn khách (gclid / UTM)
+
+Khi vào trang, `AttributionInit` đọc `gclid`, `gbraid`, `wbraid`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` từ URL, giữ trong `sessionStorage`, rồi gửi kèm đơn
+qua Server Action tới Apps Script dưới dạng 8 trường cùng tên (rỗng nếu không có). Giá trị được lọc ở cả client lẫn server (`src/lib/attribution.ts`): phải bắt đầu bằng chữ/số
+(chặn công thức Sheet `= + - @`), chỉ ký tự an toàn, tối đa 100. Không đẩy vào `dataLayer`.
+Apps Script cần thêm 8 cột tương ứng sau cột `requestId`. Gắn vào quảng cáo YouTube bằng Final URL suffix, ví dụ
+`utm_source=youtube&utm_medium=paid_video&utm_campaign=<tên>&utm_content=<mã video>`.
+
 ## Ảnh
 
 Ảnh không nằm trong repo: chép `dist/assets/photo-*.webp` từ Drive vào `public/assets/`.
