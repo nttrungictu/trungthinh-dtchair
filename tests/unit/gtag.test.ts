@@ -18,3 +18,12 @@ describe("ADS_ID_PATTERN", () => {
     expect(ADS_ID_PATTERN.test("AW-1'; alert(1)")).toBe(false);
   });
 });
+
+import { GTM_ID_PATTERN } from "@/lib/gtag";
+describe("GTM_ID_PATTERN", () => {
+  it("chỉ nhận GTM-XXXX", () => {
+    expect(GTM_ID_PATTERN.test("GTM-5PQR2TRL")).toBe(true);
+    expect(GTM_ID_PATTERN.test("GTM-1'<")).toBe(false);
+    expect(GTM_ID_PATTERN.test("AW-123456789")).toBe(false);
+  });
+});

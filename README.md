@@ -28,7 +28,9 @@ npm run verify     # typecheck + lint + unit + build
   Để trống: nút "Gửi đơn hàng" ẩn, khách được hướng dẫn gọi hotline (hành vi y như bản gốc). Đổi giá trị cần build lại.
 - `NEXT_PUBLIC_SITE_LIVE=true` — cho phép index. Mặc định `noindex` + `robots.txt: Disallow: /`.
 
-- `NEXT_PUBLIC_GOOGLE_ADS_ID` (`AW-…`), `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`, `NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL` — Google tag và hai chuyển đổi:
+- `NEXT_PUBLIC_GTM_ID` (`GTM-…`) — nạp Google Tag Manager. Trang đẩy hai sự kiện vào `dataLayer`: `lead_submit` (kèm `transaction_id` = mã đơn) và `phone_click`.
+  Trong GTM tạo trigger Custom Event theo hai tên này rồi gắn tag Google Ads Conversion Tracking. Nếu đặt cả hai biến, GTM được dùng và bỏ qua cách dưới.
+- Hoặc không dùng GTM: `NEXT_PUBLIC_GOOGLE_ADS_ID` (`AW-…`), `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`, `NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL` — Google tag và hai chuyển đổi:
   đơn gửi thành công (kèm mã đơn làm `transaction_id`) và bấm gọi hotline (mọi liên kết `tel:`). Để trống = tắt hoàn toàn. Đổi giá trị cần build lại.
 
 ## Ảnh
