@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { GoogleTag } from "@/components/GoogleTag";
-import { GTM_ID } from "@/lib/gtag";
+import { PhoneClickTracker } from "@/components/PhoneClickTracker";
+import { GTM_ID, gtmSnippet } from "@/lib/gtm";
 
 const live = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
@@ -22,6 +22,9 @@ export const viewport: Viewport = { themeColor: "#183e36" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi">
+      <head>
+        {GTM_ID && <script dangerouslySetInnerHTML={{ __html: gtmSnippet(GTM_ID) }} />}
+      </head>
       <body>
         {GTM_ID && (
           <noscript>
@@ -29,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </noscript>
         )}
         {children}
-        <GoogleTag />
+        <PhoneClickTracker />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use server";
 
-import { APPS_SCRIPT_URL, normalizePhone, orderSchema } from "@/lib/order-schema";
+import { APPS_SCRIPT_URL, HONEYPOT_ORDER_ID, normalizePhone, orderSchema } from "@/lib/order-schema";
 
 export type OrderResult =
   | { ok: true; orderId: string }
@@ -18,7 +18,7 @@ export async function submitOrder(input: unknown): Promise<OrderResult> {
   const order = parsed.data;
   if (order.website) {
     // honeypot: giả vờ thành công để bot không dò được
-    return { ok: true, orderId: "OK" };
+    return { ok: true, orderId: HONEYPOT_ORDER_ID };
   }
 
   const endpoint = process.env.ORDER_ENDPOINT ?? "";
