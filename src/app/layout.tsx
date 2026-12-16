@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { AttributionInit } from "@/components/AttributionInit";
 import { PhoneClickTracker } from "@/components/PhoneClickTracker";
 import { GTM_ID, gtmSnippet } from "@/lib/gtm";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </noscript>
         )}
         {children}
+        <AttributionInit />
         <PhoneClickTracker />
       </body>
     </html>

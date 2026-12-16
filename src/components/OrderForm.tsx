@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { submitOrder } from "@/app/actions";
+import { readAttribution } from "@/lib/attribution";
 import { trackLead } from "@/lib/gtm";
 import { HONEYPOT_ORDER_ID, normalizePhone, orderSchema, type OrderData, type OrderInput } from "@/lib/order-schema";
 import { HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, formatVnd, orderTotal } from "@/lib/pricing";
@@ -39,7 +40,7 @@ export function OrderForm({ connected }: { connected: boolean }) {
   const confirm = () => {
     if (!pending || sending) return;
     startSending(async () => {
-      const res = await submitOrder({ ...pending, phone: normalizePhone(pending.phone) });
+      const res = await submitOrder({ ...pending, phone: normalizePhone(pending.phone), attribution: readAttribution() });
       if (res.ok) {
         if (res.orderId !== HONEYPOT_ORDER_ID) trackLead(res.orderId);
         reviewRef.current?.close();

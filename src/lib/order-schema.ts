@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cleanAttribution } from "./attribution";
 import { MAX_QUANTITY } from "./pricing";
 
 /** Chuẩn hoá số điện thoại VN: bỏ ký tự phân cách, +84 → 0. */
@@ -24,6 +25,7 @@ export const orderSchema = z.object({
     .max(500),
   quantity: z.coerce.number().int().min(1).max(MAX_QUANTITY),
   website: z.string().max(0).optional().default(""), // honeypot
+  attribution: z.unknown().optional().transform(cleanAttribution), // gclid/UTM, đã lọc
   consent: z.literal(true, { error: "Vui lòng đồng ý để cửa hàng liên hệ." }),
 });
 
