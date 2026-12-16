@@ -31,3 +31,6 @@ export type OrderInput = z.input<typeof orderSchema>;
 export type OrderData = z.output<typeof orderSchema>;
 
 export const APPS_SCRIPT_URL = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+/** Mã trả về khi honeypot bị chạm: giả vờ thành công cho bot, không được tính chuyển đổi. */
+export const HONEYPOT_ORDER_ID = "OK";

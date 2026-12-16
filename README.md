@@ -28,11 +28,16 @@ npm run verify     # typecheck + lint + unit + build
   Để trống: nút "Gửi đơn hàng" ẩn, khách được hướng dẫn gọi hotline (hành vi y như bản gốc). Đổi giá trị cần build lại.
 - `NEXT_PUBLIC_SITE_LIVE=true` — cho phép index. Mặc định `noindex` + `robots.txt: Disallow: /`.
 
+- `NEXT_PUBLIC_GTM_ID` (mặc định `GTM-N22QFLSR`) — nạp Google Tag Manager ở `<head>`, kèm `<noscript>` ngay sau `<body>`; đặt rỗng để tắt. Trang đẩy hai sự kiện vào `dataLayer`:
+  `lead_submit` (kèm `transaction_id` = mã đơn, mỗi đơn một lần, không tính đơn bot) và `phone_click` (mọi liên kết `tel:`).
+  Tag chuyển đổi Google Ads cấu hình trong GTM (trigger Custom Event theo hai tên này). Không còn gtag/AW- gắn trực tiếp.
+  Đổi giá trị cần build lại.
+
 ## Ảnh
 
 Ảnh không nằm trong repo: chép `dist/assets/photo-*.webp` từ Drive vào `public/assets/`.
 
 ## Nguyên tắc giữ từ stack
 
-Không analytics, không font/bản đồ bên thứ ba lúc chạy (font hệ thống Arial/Georgia như bản gốc), không thư viện cuộn.
+Không analytics bên thứ ba, trừ Google Tag Manager (không đẩy dữ liệu cá nhân vào dataLayer); không font/bản đồ bên thứ ba lúc chạy (font hệ thống Arial/Georgia như bản gốc), không thư viện cuộn.
 Nội dung đánh giá/số liệu tồn kho là nội dung trang gốc, chưa phải số liệu thật — cần xác nhận trước khi chạy quảng cáo.
