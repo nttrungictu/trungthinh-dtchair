@@ -33,6 +33,8 @@ npm run verify     # typecheck + lint + unit + build
   Tag chuyển đổi Google Ads cấu hình trong GTM (trigger Custom Event theo hai tên này). Không còn gtag/AW- gắn trực tiếp.
   Đổi giá trị cần build lại.
 
+Bàn giao tracking chuyển đổi và nguồn khách: [`docs/HANDOFF-tracking.md`](docs/HANDOFF-tracking.md).
+
 ## Nguồn khách (gclid / UTM)
 
 Khi vào trang, `AttributionInit` đọc `gclid`, `gbraid`, `wbraid`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` từ URL, giữ trong `sessionStorage`, rồi gửi kèm đơn
