@@ -50,4 +50,4 @@ Apps Script cần thêm 8 cột tương ứng sau cột `requestId`. Gắn vào 
 ## Nguyên tắc giữ từ stack
 
 Không analytics bên thứ ba, trừ Google Tag Manager (không đẩy dữ liệu cá nhân vào dataLayer); không font/bản đồ bên thứ ba lúc chạy (font hệ thống Arial/Georgia như bản gốc), không thư viện cuộn.
-Nội dung đánh giá/số liệu tồn kho là nội dung trang gốc, chưa phải số liệu thật — cần xác nhận trước khi chạy quảng cáo.
+Nội dung đánh giá là nội dung trang gốc, chưa phải số liệu thật — cần xác nhận trước khi chạy quảng cáo.

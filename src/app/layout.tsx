@@ -7,13 +7,13 @@ import { GTM_ID, gtmSnippet } from "@/lib/gtm";
 const live = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
 export const metadata: Metadata = {
-  title: "DT Chair — Ghế xếp thư giãn cao cấp",
+  title: "DT Chair — Ghế xếp thư giãn đệm hạt trúc tự nhiên",
   description:
-    "Ghế xếp thư giãn DT Chair lót chiếu trúc, ngả 90–170°, gấp gọn. Giá 1.290.000đ, tặng 4 phụ kiện, miễn phí giao hàng và bảo hành 12 tháng.",
+    "Ghế xếp thư giãn DT Chair đệm hạt trúc (hạt tre) tự nhiên: nằm mát lưng không hầm hơi, mở ra dùng ngay không cần lắp đặt, gấp gọn tiện lợi. Giảm ngay 800.000đ (giá gốc 2.090.000đ — chỉ còn 1.290.000đ), freeship, bảo hành 12 tháng.",
   robots: live ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     title: "DT Chair — Quà tặng yêu thương cho gia đình",
-    description: "Ghế xếp thư giãn lót chiếu trúc. Ngả lưng, duỗi chân, thảnh thơi sau ngày dài.",
+    description: "Ghế xếp thư giãn đệm hạt trúc tự nhiên. Nằm mát lưng không hầm hơi, mở ra dùng ngay, gấp gọn tiện lợi.",
     type: "website",
   },
 };

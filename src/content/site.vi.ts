@@ -7,33 +7,41 @@ export const GALLERY = [
   { id: "05", label: "Cơ chế ngả lưng", alt: "Cơ chế ngả lưng" },
   { id: "06", label: "Kết cấu khung ghế", alt: "Kết cấu khung ghế" },
   { id: "07", label: "Góc nhìn chính diện", alt: "Góc nhìn chính diện" },
-  { id: "08", label: "Mặt ghế trúc", alt: "Mặt ghế trúc" },
+  { id: "08", label: "Đệm hạt trúc", alt: "Đệm hạt trúc tự nhiên trên mặt ghế" },
   { id: "09", label: "Ghế khi gấp gọn", alt: "Ghế khi gấp gọn" },
 ] as const;
 
+/** [tên, lợi ích, ảnh tách nền cắt từ photo-10, rộng, cao] */
 export const GIFTS = [
-  ["Gối tựa đầu", "Êm ái khi tựa lưng"],
-  ["Miếng che mắt", "Giảm ánh sáng khi ngủ"],
-  ["Kệ để cốc và điện thoại", "Tiện tay trong tầm với"],
-  ["Đôi nút bịt tai", "Giảm tiếng ồn"],
+  ["Gối tựa đầu", "Êm cổ, đỡ gáy khi ngả lưng", "/assets/gift-1.avif", 278, 157],
+  ["Kệ để cốc và điện thoại", "Gắn tay ghế, luôn trong tầm với", "/assets/gift-2.avif", 234, 186],
+  ["Miếng che mắt", "Chặn ánh sáng, ngủ trưa sâu giấc", "/assets/gift-3.avif", 188, 216],
+  ["Đôi nút bịt tai", "Giảm tiếng ồn, thư giãn trọn vẹn", "/assets/gift-4.avif", 182, 124],
 ] as const;
+
+/** Tên 4 phụ kiện tặng kèm, viết liền để hiện cạnh giá và nút đặt hàng. */
+export const GIFT_NAMES = GIFTS.map(([t], i) => (i === 0 ? t : t.charAt(0).toLowerCase() + t.slice(1))).join(", ");
+
+export const LOAD_CAPACITY = "Khung thép sơn tĩnh điện chịu lực đến 200kg";
+export const EXCHANGE_POLICY = "Lỗi nhà sản xuất 1 đổi 1 trong 7 ngày";
 
 export const SPECS: [string, string[]][] = [
   ["Khung", ["Thép carbon ống dày,", "sơn tĩnh điện màu đen"]],
-  ["Mặt ghế", ["Hạt trúc + vải lưới nâu"]],
+  ["Mặt ghế", ["Đệm hạt trúc (hạt tre) tự nhiên", "+ vải lưới nâu"]],
   ["Góc ngả", ["90–170 độ"]],
-  ["Tải trọng", ["200 kg"]],
+  ["Tải trọng", ["Chịu lực đến 200 kg"]],
   ["Kích thước khi mở", ["67 × 80 × 110 cm"]],
   ["Kích thước khi gấp", ["67 × 14 × 93 cm"]],
   ["Trọng lượng ghế", ["9 kg"]],
 ];
 
 export const FEATURES = [
-  "Mặt ghế tre màu nâu – nhã nhặn, dễ hợp nội thất",
+  "Đệm hạt trúc / hạt tre tự nhiên – nằm mát lưng, không hầm hơi",
+  "Mở ra dùng ngay – không cần lắp đặt",
   "Có đỡ chân – thoải mái duỗi chân thư giãn",
-  "Xếp gọn nhanh chóng – không dùng thì cất đi cho rộng nhà",
+  "Gấp gọn tiện lợi – không dùng thì cất đi cho rộng nhà",
   "Lý tưởng để ngủ trưa, đọc sách, xem phim",
-  "Bảo hành 12 tháng",
+  "Bảo hành 12 tháng – lỗi nhà sản xuất 1 đổi 1 trong 7 ngày",
 ];
 
 export const REVIEWS = [

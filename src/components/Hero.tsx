@@ -4,10 +4,10 @@ import { Brand } from "./Brand";
 import { HOTLINE, HOTLINE_DISPLAY } from "@/lib/pricing";
 
 const FACTS: [string, string][] = [
-  ["Chiếu trúc tự nhiên", "M5 20C3 9 9 3 20 4c1 10-5 16-15 16ZM5 20 16 9"],
+  ["Đệm hạt trúc tự nhiên", "M5 20C3 9 9 3 20 4c1 10-5 16-15 16ZM5 20 16 9"],
+  ["Mát lưng, không hầm hơi", "M3 8c3-6 6 6 9 0s6 6 9 0M3 15c3-6 6 6 9 0s6 6 9 0"],
+  ["Mở ra dùng ngay", "m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"],
   ["Gấp gọn tiện lợi", "m6 4 12 16M18 4 6 20M4 7h16M6 17h12"],
-  ["Khung xương chắc khỏe", "m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"],
-  ["Đàn hồi êm ái", "M3 8c3-6 6 6 9 0s6 6 9 0M3 15c3-6 6 6 9 0s6 6 9 0"],
 ];
 
 export function Hero() {
@@ -24,9 +24,9 @@ export function Hero() {
       </header>
       <div className="hero-grid wrap">
         <div className="hero-copy">
-          <p className="eyebrow light">GHẾ XẾP THƯ GIÃN CAO CẤP</p>
+          <p className="eyebrow light">GHẾ XẾP THƯ GIÃN ĐỆM HẠT TRÚC</p>
           <h1 id="hero-title">Quà tặng<br />yêu thương<br /><em>cho gia đình.</em></h1>
-          <p className="hero-description">Ngả lưng thảnh thơi sau ngày dài.<br />Một góc nghỉ ngơi, trọn vẹn sự thoải mái.</p>
+          <p className="hero-description">Đệm hạt trúc tự nhiên – nằm mát lưng, không hầm hơi.<br />Mở ra dùng ngay, không cần lắp đặt. Gấp gọn tiện lợi.</p>
           <a className="button button-cream" href="#san-pham">KHÁM PHÁ DT CHAIR</a>
           <div className="hero-facts">
             {FACTS.map(([text, d]) => (
@@ -35,15 +35,24 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-visual">
-          <Image src={photo("01")} alt="Ghế thư giãn DT Chair mặt trúc màu nâu đặt cạnh cửa sổ đầy nắng" width={1122} height={1402} priority />
-          <div className="image-label">
-            <svg className="recline-diagram" viewBox="0 0 100 60" aria-hidden="true">
-              <path d="M28 10v32h48M10 26l28 16h38M38 42l-8 12M68 42l10 12" />
-              <path className="angle" d="M31 16a28 28 0 0 1 30 23" />
-              <circle cx="38" cy="42" r="3" />
-            </svg>
-            <div><span>THIẾT KẾ CHO PHÚT NGHỈ NGƠI</span><strong>Ngả 90–170°</strong></div>
-          </div>
+          <Image src={photo("01")} alt="Ghế xếp thư giãn DT Chair đệm hạt trúc màu nâu đặt cạnh cửa sổ đầy nắng" width={1122} height={1402} priority />
+          <ul className="image-label" aria-label="An toàn và bền chắc">
+            <li>
+              <svg className="recline-diagram" viewBox="0 0 100 60" aria-hidden="true">
+                <path d="M28 10v32h48M10 26l28 16h38M38 42l-8 12M68 42l10 12" />
+                <path className="angle" d="M31 16a28 28 0 0 1 30 23" />
+              </svg>
+              <b>Ngả 90–170°</b>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8a3 3 0 1 1 6 0M6 8h12l3 13H3z" /></svg>
+              <b>Chịu lực 200kg</b>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6" /></svg>
+              <b>Thép siêu bền<small>Sơn tĩnh điện chống gỉ</small></b>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="hero-bottom wrap"><span>DT CHAIR / GHẾ THƯ GIÃN</span><span>Thoải mái từ ngồi đến nằm</span></div>

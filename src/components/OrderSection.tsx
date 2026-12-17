@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { photo } from "@/content/site.vi";
+import { GIFT_NAMES, photo } from "@/content/site.vi";
 import { OrderForm } from "./OrderForm";
-import { HOTLINE, HOTLINE_DISPLAY, PRICE, formatVnd } from "@/lib/pricing";
+import { BULK_QTY, BULK_UNIT_PRICE, BUNDLE_QTY, BUNDLE_UNIT_PRICE, HOTLINE, HOTLINE_DISPLAY, PRICE, formatVnd } from "@/lib/pricing";
 
 export function OrderSection() {
   return (
@@ -14,18 +14,14 @@ export function OrderSection() {
           <div className="order-product">
             <Image src={photo("04")} width={150} height={180} alt="Thư giãn đọc sách trên ghế DT Chair" />
             <div>
-              <strong>Ghế thư giãn DT Chair</strong>
-              <span>Lót chiếu trúc, có đỡ chân</span>
-              <span>Tặng kèm 4 món phụ kiện</span>
+              <strong>Ghế xếp thư giãn DT Chair</strong>
+              <span>Đệm hạt trúc tự nhiên, có đỡ chân</span>
+              <span>Tặng kèm: {GIFT_NAMES}</span>
               <b>{formatVnd(PRICE)} / ghế</b>
+              <em className="bundle-line">Mua {BUNDLE_QTY} ghế: {formatVnd(BUNDLE_UNIT_PRICE)} / ghế<br />Từ {BULK_QTY} ghế: {formatVnd(BULK_UNIT_PRICE)} / ghế</em>
             </div>
           </div>
           <p className="order-contact">Cần tư vấn thêm?<br /><a href={`tel:${HOTLINE}`}>{HOTLINE_DISPLAY}</a></p>
-          <details className="source-stock">
-            <summary>Thông tin số lượng trên trang gốc</summary>
-            <p>“Đang có 34 người thêm vào giỏ hàng!”<br />“Số lượng sản phẩm còn lại: 30/250 sản phẩm!”</p>
-            <p>Đây là nội dung trang gốc tại lúc dựng lại, không phải số liệu tồn kho trực tiếp. Vui lòng xác nhận với cửa hàng.</p>
-          </details>
         </div>
         <OrderForm connected={/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(process.env.ORDER_ENDPOINT ?? "")} />
       </div>

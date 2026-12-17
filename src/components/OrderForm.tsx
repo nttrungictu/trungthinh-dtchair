@@ -7,7 +7,8 @@ import { submitOrder } from "@/app/actions";
 import { readAttribution } from "@/lib/attribution";
 import { trackLead } from "@/lib/gtm";
 import { HONEYPOT_ORDER_ID, normalizePhone, orderSchema, type OrderData, type OrderInput } from "@/lib/order-schema";
-import { HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, formatVnd, orderTotal } from "@/lib/pricing";
+import { BULK_DISCOUNT_PER_CHAIR, BULK_QTY, BUNDLE_DISCOUNT_PER_CHAIR, BUNDLE_QTY, HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, discountPerChair, formatVnd, orderDiscount, orderTotal } from "@/lib/pricing";
+import { EXCHANGE_POLICY, GIFT_NAMES, LOAD_CAPACITY } from "@/content/site.vi";
 
 export function OrderForm({ connected }: { connected: boolean }) {
   const reviewRef = useRef<HTMLDialogElement>(null);
@@ -24,6 +25,8 @@ export function OrderForm({ connected }: { connected: boolean }) {
 
   const qty = Number(useWatch({ control, name: "quantity" }));
   const validQty = Number.isInteger(qty) && qty >= 1 && qty <= MAX_QUANTITY;
+  const tier = validQty ? discountPerChair(qty) : 0;
+  const pick = (n: number) => setValue("quantity", n, { shouldValidate: true });
   const step = (d: number) => setValue("quantity", Math.min(MAX_QUANTITY, Math.max(1, (validQty ? qty : 1) + d)), { shouldValidate: true });
 
   const onValid = (data: OrderData) => {
@@ -55,11 +58,14 @@ export function OrderForm({ connected }: { connected: boolean }) {
 
   const rows: [string, string][] = pending
     ? [
-        ["Sản phẩm", "Ghế thư giãn DT Chair"],
+        ["Sản phẩm", "Ghế xếp thư giãn DT Chair đệm hạt trúc"],
         ["Họ tên", pending.name],
         ["Điện thoại", normalizePhone(pending.phone)],
         ["Địa chỉ", pending.address],
         ["Số lượng", String(pending.quantity)],
+        ...(orderDiscount(pending.quantity) > 0
+          ? [["Ưu đãi mua nhiều", `−${formatVnd(orderDiscount(pending.quantity))} (${formatVnd(discountPerChair(pending.quantity))}/ghế)`] as [string, string]]
+          : []),
         ["Tổng dự kiến", formatVnd(orderTotal(pending.quantity))],
       ]
     : [];
@@ -81,6 +87,19 @@ export function OrderForm({ connected }: { connected: boolean }) {
         <textarea id="customer-address" autoComplete="street-address" rows={3} placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố" aria-invalid={!!errors.address} {...register("address")} />
         {errors.address && <p className="field-error" role="alert">{errors.address.message}</p>}
 
+        <div className={`bundle-pick${tier > 0 ? " active" : ""}`}>
+          <span className="bundle-badge">X2<small>QUYỀN LỢI</small></span>
+          <p>
+            {tier === 0 && <><b>Mua {BUNDLE_QTY} ghế giảm thêm {formatVnd(BUNDLE_QTY * BUNDLE_DISCOUNT_PER_CHAIR)}</b>Từ {BULK_QTY} ghế: mỗi ghế giảm {formatVnd(BULK_DISCOUNT_PER_CHAIR)}. Ghế nào cũng nhận đủ ưu đãi đi kèm.</>}
+            {tier === BUNDLE_DISCOUNT_PER_CHAIR && <><b>✓ Đã giảm {formatVnd(orderDiscount(qty))} cho {qty} ghế</b>Thêm 1 ghế để mỗi ghế giảm {formatVnd(BULK_DISCOUNT_PER_CHAIR)}.</>}
+            {tier === BULK_DISCOUNT_PER_CHAIR && <><b>✓ Đã giảm {formatVnd(orderDiscount(qty))} cho {qty} ghế</b>Mức giảm cao nhất: {formatVnd(BULK_DISCOUNT_PER_CHAIR)} mỗi ghế.</>}
+          </p>
+          <div className="bundle-buttons">
+            <button type="button" aria-pressed={validQty && qty === BUNDLE_QTY} onClick={() => pick(BUNDLE_QTY)}>{BUNDLE_QTY} ghế −{formatVnd(BUNDLE_DISCOUNT_PER_CHAIR / 1000).replace("đ", "k")}/ghế</button>
+            <button type="button" aria-pressed={validQty && qty >= BULK_QTY} onClick={() => pick(BULK_QTY)}>{BULK_QTY} ghế −{formatVnd(BULK_DISCOUNT_PER_CHAIR / 1000).replace("đ", "k")}/ghế</button>
+          </div>
+        </div>
+
         <div className="quantity-row">
           <label htmlFor="quantity">Số lượng</label>
           <div className="quantity-control">
@@ -97,15 +116,18 @@ export function OrderForm({ connected }: { connected: boolean }) {
 
         <div className="order-total">
           <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
+          {validQty && orderDiscount(qty) > 0 && (
+            <div className="order-discount"><span>Ưu đãi mua {qty} ghế (−{formatVnd(tier)}/ghế)</span><strong>−{formatVnd(orderDiscount(qty))}</strong></div>
+          )}
           <div><span>Tổng dự kiến</span><output htmlFor="quantity">{validQty ? formatVnd(orderTotal(qty)) : "—"}</output></div>
         </div>
 
         <div className="purchase-assurance">
           <span className="assurance-kicker">AN TÂM MANG GHẾ VỀ NHÀ</span>
           <h3>Xem hàng trước.<br />Thanh toán sau.</h3>
-          <p><b>{formatVnd(PRICE)}</b> đã gồm giao hàng tận nhà<br />và <b>4 món phụ kiện tặng kèm.</b></p>
-          <div className="assurance-policies"><span>✓ Đổi trả trong 15 ngày</span><span>✓ Bảo hành 12 tháng</span></div>
-          <small>Cửa hàng xác nhận điều kiện đổi trả và bảo hành khi tư vấn đơn hàng.</small>
+          <p><b>{formatVnd(PRICE)}</b> đã gồm giao hàng tận nhà<br />và <b>4 phụ kiện tặng kèm:</b> {GIFT_NAMES}.</p>
+          <div className="assurance-policies"><span>✓ Freeship toàn quốc</span><span>✓ Xem hàng trước khi thanh toán</span><span>✓ Bảo hành 12 tháng</span><span>✓ {EXCHANGE_POLICY}</span></div>
+          <small>{LOAD_CAPACITY}. Cửa hàng xác nhận điều kiện đổi trả và bảo hành khi tư vấn đơn hàng.</small>
         </div>
 
         <label className="consent">
