@@ -2,6 +2,12 @@ import { Gallery } from "./Gallery";
 import { LIST_PRICE, PRICE, formatVnd } from "@/lib/pricing";
 import { EXCHANGE_POLICY, GIFT_NAMES, LOAD_CAPACITY } from "@/content/site.vi";
 
+const MINI_SPECS: [string, string][] = [
+  ["Ngả 90–170°", "M5 6l5 10h10M10 16l-2.5 4M17 16l2.5 4M4 6l3-1"],
+  ["Chịu lực 200\u00a0kg", "M9 8a3 3 0 1 1 6 0M6 8h12l3 13H3z"],
+  ["Bảo hành 12\u00a0tháng", "m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"],
+];
+
 export function Product() {
   return (
     <section className="product section wrap" id="san-pham" aria-labelledby="product-title">
@@ -10,7 +16,11 @@ export function Product() {
         <p className="eyebrow">THƯ GIÃN THEO CÁCH CỦA BẠN</p>
         <h2 id="product-title">Ghế xếp thư giãn<br /><span className="product-name">DT Chair</span> đệm hạt trúc</h2>
         <p className="product-subtitle">Đệm hạt trúc / hạt tre tự nhiên – Nằm mát lưng, không hầm hơi – Mở ra dùng ngay, không cần lắp đặt – Gấp gọn tiện lợi</p>
-        <div className="mini-specs"><span>Ngả 90–170°</span><span>Chịu lực 200 kg</span><span>Bảo hành 12 tháng</span></div>
+        <ul className="mini-specs">
+          {MINI_SPECS.map(([text, d]) => (
+            <li key={text}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i>{text}</li>
+          ))}
+        </ul>
         <div className="price-block">
           <span className="offer-label">ƯU ĐÃI 38%</span>
           <div className="price-row">

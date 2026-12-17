@@ -88,3 +88,9 @@ input,textarea{border:1px solid #cdd4cc;border-radius:3px;background:#fff;width:
 .hero-visual .image-label b{font-size:.8rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
 .hero-visual .image-label small{display:block;font-size:.62rem;font-weight:400;color:#e7efe9;letter-spacing:0}
 @media(max-width:760px){.hero-visual .image-label{top:12px;right:12px;left:auto;bottom:auto;padding:8px 10px;gap:5px}.hero-visual .image-label li+li{padding-top:5px}.hero-visual .image-label b{font-size:.7rem}.hero-visual .image-label svg{width:16px;height:16px}.hero-visual .image-label .recline-diagram{width:16px;height:10px}.hero-visual .image-label small{display:none}}
+/* Ô thông số dưới tiêu đề sản phẩm: 3 ô đều nhau, icon tròn cam ở đầu, chữ đậm */
+.product-copy .mini-specs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini-specs li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:14px 8px 12px;background:#fbf1e4;border:1px solid #ecd0ad;border-radius:12px;font-size:.9rem;font-weight:700;line-height:1.25;text-align:center;color:var(--forest-dark);box-shadow:0 3px 12px #b9472014}
+.mini-specs i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--orange);box-shadow:0 4px 10px #b9472040;flex:none}
+.mini-specs svg{width:22px;height:22px;stroke:#fff;stroke-width:2}
+@media(max-width:420px){.product-copy .mini-specs{gap:7px}.mini-specs li{font-size:.78rem;padding:11px 4px 10px;gap:6px}.mini-specs i{width:34px;height:34px}.mini-specs svg{width:18px;height:18px}}
