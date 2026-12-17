@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { photo } from "@/content/site.vi";
+import { GIFT_NAMES, photo } from "@/content/site.vi";
 import { OrderForm } from "./OrderForm";
 import { HOTLINE, HOTLINE_DISPLAY, PRICE, formatVnd } from "@/lib/pricing";
 
@@ -14,9 +14,9 @@ export function OrderSection() {
           <div className="order-product">
             <Image src={photo("04")} width={150} height={180} alt="Thư giãn đọc sách trên ghế DT Chair" />
             <div>
-              <strong>Ghế thư giãn DT Chair</strong>
-              <span>Lót chiếu trúc, có đỡ chân</span>
-              <span>Tặng kèm 4 món phụ kiện</span>
+              <strong>Ghế xếp thư giãn DT Chair</strong>
+              <span>Đệm hạt trúc tự nhiên, có đỡ chân</span>
+              <span>Tặng kèm: {GIFT_NAMES}</span>
               <b>{formatVnd(PRICE)} / ghế</b>
             </div>
           </div>

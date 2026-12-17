@@ -8,6 +8,7 @@ import { readAttribution } from "@/lib/attribution";
 import { trackLead } from "@/lib/gtm";
 import { HONEYPOT_ORDER_ID, normalizePhone, orderSchema, type OrderData, type OrderInput } from "@/lib/order-schema";
 import { HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, formatVnd, orderTotal } from "@/lib/pricing";
+import { EXCHANGE_POLICY, GIFT_NAMES, LOAD_CAPACITY } from "@/content/site.vi";
 
 export function OrderForm({ connected }: { connected: boolean }) {
   const reviewRef = useRef<HTMLDialogElement>(null);
@@ -55,7 +56,7 @@ export function OrderForm({ connected }: { connected: boolean }) {
 
   const rows: [string, string][] = pending
     ? [
-        ["Sản phẩm", "Ghế thư giãn DT Chair"],
+        ["Sản phẩm", "Ghế xếp thư giãn DT Chair đệm hạt trúc"],
         ["Họ tên", pending.name],
         ["Điện thoại", normalizePhone(pending.phone)],
         ["Địa chỉ", pending.address],
@@ -103,9 +104,9 @@ export function OrderForm({ connected }: { connected: boolean }) {
         <div className="purchase-assurance">
           <span className="assurance-kicker">AN TÂM MANG GHẾ VỀ NHÀ</span>
           <h3>Xem hàng trước.<br />Thanh toán sau.</h3>
-          <p><b>{formatVnd(PRICE)}</b> đã gồm giao hàng tận nhà<br />và <b>4 món phụ kiện tặng kèm.</b></p>
-          <div className="assurance-policies"><span>✓ Đổi trả trong 15 ngày</span><span>✓ Bảo hành 12 tháng</span></div>
-          <small>Cửa hàng xác nhận điều kiện đổi trả và bảo hành khi tư vấn đơn hàng.</small>
+          <p><b>{formatVnd(PRICE)}</b> đã gồm giao hàng tận nhà<br />và <b>4 phụ kiện tặng kèm:</b> {GIFT_NAMES}.</p>
+          <div className="assurance-policies"><span>✓ Freeship toàn quốc</span><span>✓ Xem hàng trước khi thanh toán</span><span>✓ Bảo hành 12 tháng</span><span>✓ {EXCHANGE_POLICY}</span></div>
+          <small>{LOAD_CAPACITY}. Cửa hàng xác nhận điều kiện đổi trả và bảo hành khi tư vấn đơn hàng.</small>
         </div>
 
         <label className="consent">
