@@ -7,7 +7,7 @@ import { submitOrder } from "@/app/actions";
 import { readAttribution } from "@/lib/attribution";
 import { trackLead } from "@/lib/gtm";
 import { HONEYPOT_ORDER_ID, normalizePhone, orderSchema, type OrderData, type OrderInput } from "@/lib/order-schema";
-import { HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, formatVnd, orderTotal } from "@/lib/pricing";
+import { BUNDLE_DISCOUNT_PER_CHAIR, BUNDLE_QTY, HOTLINE, HOTLINE_DISPLAY, MAX_QUANTITY, PRICE, formatVnd, orderDiscount, orderTotal } from "@/lib/pricing";
 import { EXCHANGE_POLICY, GIFT_NAMES, LOAD_CAPACITY } from "@/content/site.vi";
 
 export function OrderForm({ connected }: { connected: boolean }) {
@@ -61,6 +61,9 @@ export function OrderForm({ connected }: { connected: boolean }) {
         ["Điện thoại", normalizePhone(pending.phone)],
         ["Địa chỉ", pending.address],
         ["Số lượng", String(pending.quantity)],
+        ...(orderDiscount(pending.quantity) > 0
+          ? [["Ưu đãi X2", `−${formatVnd(orderDiscount(pending.quantity))}`] as [string, string]]
+          : []),
         ["Tổng dự kiến", formatVnd(orderTotal(pending.quantity))],
       ]
     : [];
@@ -82,6 +85,14 @@ export function OrderForm({ connected }: { connected: boolean }) {
         <textarea id="customer-address" autoComplete="street-address" rows={3} placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố" aria-invalid={!!errors.address} {...register("address")} />
         {errors.address && <p className="field-error" role="alert">{errors.address.message}</p>}
 
+        <div className={`bundle-pick${validQty && qty >= BUNDLE_QTY ? " active" : ""}`}>
+          <span className="bundle-badge">X2<small>QUYỀN LỢI</small></span>
+          <p><b>Mua {BUNDLE_QTY} ghế giảm thêm {formatVnd(BUNDLE_QTY * BUNDLE_DISCOUNT_PER_CHAIR)}</b>Mỗi ghế giảm {formatVnd(BUNDLE_DISCOUNT_PER_CHAIR)} và nhận đủ ưu đãi đi kèm.</p>
+          <button type="button" disabled={validQty && qty >= BUNDLE_QTY} onClick={() => setValue("quantity", BUNDLE_QTY, { shouldValidate: true })}>
+            {validQty && qty >= BUNDLE_QTY ? "✓ Đã áp dụng" : `Chọn ${BUNDLE_QTY} ghế`}
+          </button>
+        </div>
+
         <div className="quantity-row">
           <label htmlFor="quantity">Số lượng</label>
           <div className="quantity-control">
@@ -98,6 +109,9 @@ export function OrderForm({ connected }: { connected: boolean }) {
 
         <div className="order-total">
           <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
+          {validQty && orderDiscount(qty) > 0 && (
+            <div className="order-discount"><span>Ưu đãi X2 quyền lợi</span><strong>−{formatVnd(orderDiscount(qty))}</strong></div>
+          )}
           <div><span>Tổng dự kiến</span><output htmlFor="quantity">{validQty ? formatVnd(orderTotal(qty)) : "—"}</output></div>
         </div>
 

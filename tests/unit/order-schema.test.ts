@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizePhone, orderSchema } from "@/lib/order-schema";
-import { PRICE, formatVnd, orderTotal } from "@/lib/pricing";
+import { PRICE, formatVnd, orderDiscount, orderTotal } from "@/lib/pricing";
 
 const ok = { name: "Nguyễn Văn A", phone: "0967 970 111", address: "Số 82, Bắc Sơn, Thái Nguyên", quantity: 2, website: "", consent: true };
 
@@ -26,7 +26,13 @@ describe("orderSchema", () => {
 
 describe("pricing", () => {
   it("tính tổng và định dạng VND", () => {
-    expect(orderTotal(3)).toBe(PRICE * 3);
+    expect(orderTotal(1)).toBe(PRICE);
+    expect(orderDiscount(1)).toBe(0);
     expect(formatVnd(1290000)).toMatch(/^1[.  ]290[.  ]000đ$/);
+  });
+  it("mua từ 2 ghế: mỗi ghế giảm thêm 100.000đ", () => {
+    expect(orderDiscount(2)).toBe(200_000);
+    expect(orderTotal(2)).toBe(2_380_000);
+    expect(orderTotal(3)).toBe(PRICE * 3 - 300_000);
   });
 });
