@@ -18,12 +18,22 @@ export function Details() {
         </div>
       </div>
       <div className="gift-block reveal">
-        <div>
+        <div className="gift-head">
           <p className="eyebrow">MUA GHẾ NHẬN NGAY</p>
-          <h3>4 món quà.<br /><em>Trọn vẹn phút nghỉ ngơi.</em></h3>
-          <ul className="gift-list">{GIFTS.map(([t, s]) => <li key={t}><strong>{t}</strong><span>{s}</span></li>)}</ul>
+          <h3>Tặng ngay <span className="gift-count">4&nbsp;món</span> phụ&nbsp;kiện<br /><em>Trọn vẹn phút nghỉ ngơi.</em></h3>
+          <p className="gift-badge">Miễn phí kèm mỗi ghế · Giao cùng đơn hàng</p>
         </div>
-        <Image src={photo("10")} alt="Bộ quà tặng gồm gối tựa đầu, kệ để cốc và điện thoại, miếng che mắt và nút bịt tai" width={448} height={600} />
+        <ol className="gift-grid">
+          {GIFTS.map(([t, s, src, w, h], i) => (
+            <li key={t}>
+              <span className="gift-no" aria-hidden="true">{i + 1}</span>
+              <span className="gift-tag">TẶNG KÈM</span>
+              <div className="gift-img"><Image src={src} alt={t} width={w} height={h} /></div>
+              <strong>{t}</strong>
+              <span className="gift-desc">{s}</span>
+            </li>
+          ))}
+        </ol>
       </div>
       <div className="spec-block reveal">
         <div>

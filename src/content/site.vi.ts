@@ -11,11 +11,12 @@ export const GALLERY = [
   { id: "09", label: "Ghế khi gấp gọn", alt: "Ghế khi gấp gọn" },
 ] as const;
 
+/** [tên, lợi ích, ảnh tách nền cắt từ photo-10, rộng, cao] */
 export const GIFTS = [
-  ["Gối tựa đầu", "Êm ái khi tựa lưng"],
-  ["Miếng che mắt", "Giảm ánh sáng khi ngủ"],
-  ["Kệ để cốc và điện thoại", "Tiện tay trong tầm với"],
-  ["Đôi nút bịt tai", "Giảm tiếng ồn"],
+  ["Gối tựa đầu", "Êm cổ, đỡ gáy khi ngả lưng", "/assets/gift-1.avif", 278, 157],
+  ["Kệ để cốc và điện thoại", "Gắn tay ghế, luôn trong tầm với", "/assets/gift-2.avif", 234, 186],
+  ["Miếng che mắt", "Chặn ánh sáng, ngủ trưa sâu giấc", "/assets/gift-3.avif", 188, 216],
+  ["Đôi nút bịt tai", "Giảm tiếng ồn, thư giãn trọn vẹn", "/assets/gift-4.avif", 182, 124],
 ] as const;
 
 /** Tên 4 phụ kiện tặng kèm, viết liền để hiện cạnh giá và nút đặt hàng. */
