@@ -1,5 +1,5 @@
 import { Gallery } from "./Gallery";
-import { BUNDLE_DISCOUNT_PER_CHAIR, BUNDLE_QTY, BUNDLE_UNIT_PRICE, LIST_PRICE, PRICE, formatVnd } from "@/lib/pricing";
+import { BULK_DISCOUNT_PER_CHAIR, BULK_QTY, BULK_UNIT_PRICE, BUNDLE_DISCOUNT_PER_CHAIR, BUNDLE_QTY, BUNDLE_UNIT_PRICE, LIST_PRICE, PRICE, formatVnd } from "@/lib/pricing";
 import { EXCHANGE_POLICY, GIFT_NAMES, LOAD_CAPACITY } from "@/content/site.vi";
 
 const MINI_SPECS: [string, string][] = [
@@ -33,7 +33,11 @@ export function Product() {
           <span className="bundle-badge">X2<small>QUYỀN LỢI</small></span>
           <span className="bundle-copy">
             <strong>Mua {BUNDLE_QTY} ghế giảm thêm {formatVnd(BUNDLE_QTY * BUNDLE_DISCOUNT_PER_CHAIR)}</strong>
-            <span>Mỗi ghế giảm {formatVnd(BUNDLE_DISCOUNT_PER_CHAIR)}, chỉ còn <b>{formatVnd(BUNDLE_UNIT_PRICE)}</b> — mỗi ghế vẫn nhận đủ 4 phụ kiện, freeship và bảo hành 12 tháng.</span>
+            <span className="bundle-tiers">
+              <span><b>{BUNDLE_QTY} ghế</b> −{formatVnd(BUNDLE_DISCOUNT_PER_CHAIR)}/ghế → <b>{formatVnd(BUNDLE_UNIT_PRICE)}</b></span>
+              <span><b>Từ {BULK_QTY} ghế</b> −{formatVnd(BULK_DISCOUNT_PER_CHAIR)}/ghế → <b>{formatVnd(BULK_UNIT_PRICE)}</b></span>
+            </span>
+            <span>Ghế nào cũng nhận đủ 4 phụ kiện, freeship và bảo hành 12 tháng.</span>
           </span>
         </a>
         <div className="offer-note">

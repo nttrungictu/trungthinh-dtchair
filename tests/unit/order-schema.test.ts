@@ -30,9 +30,13 @@ describe("pricing", () => {
     expect(orderDiscount(1)).toBe(0);
     expect(formatVnd(1290000)).toMatch(/^1[.  ]290[.  ]000đ$/);
   });
-  it("mua từ 2 ghế: mỗi ghế giảm thêm 100.000đ", () => {
+  it("mua 2 ghế: mỗi ghế giảm 100.000đ", () => {
     expect(orderDiscount(2)).toBe(200_000);
     expect(orderTotal(2)).toBe(2_380_000);
-    expect(orderTotal(3)).toBe(PRICE * 3 - 300_000);
+  });
+  it("mua từ 3 ghế: mỗi ghế giảm 140.000đ", () => {
+    expect(orderDiscount(3)).toBe(420_000);
+    expect(orderTotal(3)).toBe(3_450_000);
+    expect(orderTotal(5)).toBe(PRICE * 5 - 700_000);
   });
 });
