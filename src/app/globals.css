@@ -78,3 +78,13 @@ input,textarea{border:1px solid #cdd4cc;border-radius:3px;background:#fff;width:
 .sticky-buy{bottom:0;left:0;right:0;width:100%;padding:12px 20px calc(12px + env(safe-area-inset-bottom));gap:14px;border-radius:0;transform:translateY(110%);border-width:1px 0 0}.sticky-buy.visible{transform:translateY(0)}.sticky-buy>div{margin-right:auto}.sticky-buy .button{padding:12px 24px}.sticky-buy strong{font-size:1.05rem}.order-review{padding:36px 24px 26px}.lightbox img{width:100%;height:auto;max-height:75vh;max-width:90vw}.order-review dl>div{grid-template-columns:90px 1fr;font-size:.85rem}}
 @media(max-width:390px){.hero h1{font-size:2.95rem}.hero-visual{height:390px}.image-label span{font-size:.57rem}.image-label strong{font-size:1.15rem}.header-phone{font-size:.72rem}.sticky-buy{gap:10px;padding-left:15px;padding-right:15px}.sticky-buy .button{padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}html.motion .reveal.waiting{opacity:1;transform:none}}
+/* Thẻ an toàn trên ảnh hero: nhỏ gọn, nền kính trong suốt, đặt ở vùng cửa sổ góc phải trên để không che ghế */
+.hero-visual .image-label{list-style:none;margin:0;top:18px;right:18px;bottom:auto;left:auto;width:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;padding:10px 12px;border-radius:12px;background:#0b231d40;color:#fff;border:1px solid #ffffff59;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 6px 20px #0b231d33}
+.hero-visual .image-label li{display:flex;align-items:center;gap:8px}
+.hero-visual .image-label li+li{padding-top:7px;border-top:1px solid #ffffff33}
+.hero-visual .image-label svg{width:20px;height:20px;stroke:#ffb27a;stroke-width:1.7}
+.hero-visual .image-label .recline-diagram{width:20px;height:12px;stroke:#ffb27a;stroke-width:6}
+.hero-visual .image-label .recline-diagram .angle{stroke:#fff;stroke-width:4}
+.hero-visual .image-label b{font-size:.8rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.hero-visual .image-label small{display:block;font-size:.62rem;font-weight:400;color:#e7efe9;letter-spacing:0}
+@media(max-width:760px){.hero-visual .image-label{top:12px;right:12px;left:auto;bottom:auto;padding:8px 10px;gap:5px}.hero-visual .image-label li+li{padding-top:5px}.hero-visual .image-label b{font-size:.7rem}.hero-visual .image-label svg{width:16px;height:16px}.hero-visual .image-label .recline-diagram{width:16px;height:10px}.hero-visual .image-label small{display:none}}

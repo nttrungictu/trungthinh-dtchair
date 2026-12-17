@@ -36,14 +36,23 @@ export function Hero() {
         </div>
         <div className="hero-visual">
           <Image src={photo("01")} alt="Ghế xếp thư giãn DT Chair đệm hạt trúc màu nâu đặt cạnh cửa sổ đầy nắng" width={1122} height={1402} priority />
-          <div className="image-label">
-            <svg className="recline-diagram" viewBox="0 0 100 60" aria-hidden="true">
-              <path d="M28 10v32h48M10 26l28 16h38M38 42l-8 12M68 42l10 12" />
-              <path className="angle" d="M31 16a28 28 0 0 1 30 23" />
-              <circle cx="38" cy="42" r="3" />
-            </svg>
-            <div><span>THIẾT KẾ CHO PHÚT NGHỈ NGƠI</span><strong>Ngả 90–170°</strong></div>
-          </div>
+          <ul className="image-label" aria-label="An toàn và bền chắc">
+            <li>
+              <svg className="recline-diagram" viewBox="0 0 100 60" aria-hidden="true">
+                <path d="M28 10v32h48M10 26l28 16h38M38 42l-8 12M68 42l10 12" />
+                <path className="angle" d="M31 16a28 28 0 0 1 30 23" />
+              </svg>
+              <b>Ngả 90–170°</b>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8a3 3 0 1 1 6 0M6 8h12l3 13H3z" /></svg>
+              <b>Chịu lực 200kg</b>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6" /></svg>
+              <b>Thép siêu bền<small>Sơn tĩnh điện chống gỉ</small></b>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="hero-bottom wrap"><span>DT CHAIR / GHẾ THƯ GIÃN</span><span>Thoải mái từ ngồi đến nằm</span></div>
